@@ -1,0 +1,63 @@
+/* Menu Page Styles */
+.menu-page {
+    position: relative;
+    min-height: calc(100vh - 150px);
+    /* Adjust based on header height */
+    padding-bottom: 80px;
+    /* Space for the floating button */
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;
+    color: #888;
+    text-align: center;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #ccc;
+}
+
+.add-item-fab-container {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+}
+
+.add-item-fab {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #646cff;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(100, 108, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.add-item-fab:hover {
+    background-color: #535bf2;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 16px rgba(100, 108, 255, 0.5);
+}
+
+.add-item-fab:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.add-item-fab span {
+    font-size: 1.5rem;
+    line-height: 1;
+}
