@@ -1,12 +1,31 @@
 import React, { useState } from 'react';
 import './Menu.css';
+import AddItemModal from './AddItemModal';
+import { createItem } from '../services/menuService'; // We'll assume this exists or use the mock for now
 
 const Menu = () => {
     const [menuItems, setMenuItems] = useState([]);
+    const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+    const [isSaving, setIsSaving] = useState(false);
 
     const handleAddItem = () => {
-        // TODO: Open modal to add item
-        console.log("Add Item clicked");
+        setIsAddModalOpen(true);
+    };
+
+    const handleSaveItem = async (itemData) => {
+        if (isSaving) return; // Prevent double click
+        setIsSaving(true);
+        console.log("Saving item:", itemData);
+        try {
+            await createItem(itemData);
+            setIsAddModalOpen(false);
+            console.log("Item Added Successfully!");
+        } catch (error) {
+            console.error("Error saving item:", error);
+            alert("Failed to save item.");
+        } finally {
+            setIsSaving(false);
+        }
     };
 
     return (
@@ -32,6 +51,13 @@ const Menu = () => {
                     <span>+</span> Add Item
                 </button>
             </div>
+
+            <AddItemModal
+                isOpen={isAddModalOpen}
+                onClose={() => !isSaving && setIsAddModalOpen(false)}
+                onSave={handleSaveItem}
+                isLoading={isSaving}
+            />
         </div>
     );
 };
